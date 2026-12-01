@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.2.0 (2026-12-01)
+
+### Changed (the maker, /donate/app/)
+- New look from the shared maker form system (`fx-` classes in `apps.css`, behaviour in `/forms.js`): numbered
+  sections ("1 Your cause", "2 Where donations go", "3 Goal"), 52 px fields with line icons, the goal as one field
+  with its currency joined to it, Paste and Scan inside the address field, a tick and the address shortened
+  (first and last five characters) once it is accepted, messages that stay calm while typing and turn red only after
+  the field is left (`aria-invalid` then), "{n} left" only near a limit, one big "Create page" button with "More
+  options" beside it showing how many options are set.
+- The live preview sits in a phone frame beside the form on desktop; on phones and tablets a "Form | Preview"
+  switch shows one or the other, and the Create bar stays at the bottom of the screen.
+- The result is a "Your donation page is ready" panel: link and Copy in one box, Share/Open/Email/Text/Post on X as
+  tiles, QR code with Download QR beside it, and the embed, print and overlay options as tidy folding rows with an icon
+  and one line each. Overlay options use switches.
+- "More options" is laid out in sections with icons: a picture drop zone with thumbnail, real colour swatches with a
+  tick, Light/Dark as a segmented control, switches for yes/no options.
+- My pages: a friendly empty state, each saved page a small card with Copy link as the main button.
+- New strings in the table (`mk.sec1..3`, `mk.sub`, `mk.paste*`, `mk.addrPh`, `mk.left`, `mk.tab*`, `mk.viewLabel`,
+  `adv.setCount`, `adv.pictureDrop`, `res.sub`, `res.qrCaption`, `res.*Sub`, `mine.emptyTitle`).
+
+### Unchanged
+- Link format, saved data (`dogejs.donate.mine`), export/import, the donation page `/d/` and the overlay.
+
 ## 0.1.0 (2026-12-01)
 
 First release: DogeJS Donate, donation pages for charities, community projects and streamers. Static files only,

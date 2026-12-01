@@ -11,6 +11,10 @@ the link (after `#`), and the totals are read from the Dogecoin chain in the vis
 - Overlay: `https://dogejs.com/d/overlay/#1.<…>&w=480&theme=dark&sound=1`
 - Docs: https://dogejs.com/donate/#docs
 
+## The maker
+
+0.2.0: the maker at `/donate/app/` is built on the site's form system (`fx-` classes in `apps.css`, behaviour in `/forms.js` from `@dogejs/links`): numbered sections, Paste/Scan and a short-address check in the address field, the goal with its currency joined to it, the live preview in a phone frame (a Form | Preview switch on phones), and a "Your donation page is ready" panel. The page needs `/forms.js` next to `apps.css`; without it the form still works, only the extras (tick, Paste, counts) are missing.
+
 ## Build
 
 ```sh
