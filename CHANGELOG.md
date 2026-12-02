@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0 (2026-12-01)
+
+### Changed (the maker, /donate/app/)
+- Simple | Advanced (from `/forms.js`, `shared/form-flow.ts`). Simple is the default: one question per screen in the
+  same card, asked by Doge in a speech bubble, with a green progress bar ("2 of 5"), a green check in the field once
+  the answer is good, a big Next (Enter works, Back always there) and a short coin burst at the finish (none with
+  reduced motion). Five steps: name, short description (Skip), address, "Want a goal?" (two big cards), goal amount
+  with the currency as chips. Advanced shows every setting on the one page: the "More options" sections are now a
+  "More settings" section in the form (no gear), with a tick on each section that is set, and a sticky Create button.
+- The choice is remembered on the device and shared by every maker; switching keeps every answer.
+- Paper sizes for the poster are cards; the static page carries the words for the steps (`ask.*`, `yay.*`,
+  `flow.*` in the string table; `data-t-ask` / `data-t-yay` in the HTML).
+- Editing a page from My pages starts the Simple steps again at question one with its answers (`fx:filled`).
+
+### Unchanged
+- The link format, `/d/`, the overlay and My pages storage. `d.js` and `overlay.js` are rebuilt only because the
+  string table they share grew.
+
 ## 0.2.0 (2026-12-01)
 
 ### Changed (the maker, /donate/app/)

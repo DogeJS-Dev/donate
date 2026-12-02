@@ -13,6 +13,8 @@ the link (after `#`), and the totals are read from the Dogecoin chain in the vis
 
 ## The maker
 
+0.3.0: the maker opens in Simple (one question per screen, five steps, a green progress bar, Doge asking) with a switch to Advanced (every setting on one page). Both use the same fields, so they make the same link.
+
 0.2.0: the maker at `/donate/app/` is built on the site's form system (`fx-` classes in `apps.css`, behaviour in `/forms.js` from `@dogejs/links`): numbered sections, Paste/Scan and a short-address check in the address field, the goal with its currency joined to it, the live preview in a phone frame (a Form | Preview switch on phones), and a "Your donation page is ready" panel. The page needs `/forms.js` next to `apps.css`; without it the form still works, only the extras (tick, Paste, counts) are missing.
 
 ## Build

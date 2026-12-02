@@ -15,11 +15,26 @@ import { applyStrings } from './i18n-dom.js';
 import { newId, PageStore, type SavedPage } from './mine.js';
 import { FIAT_CURRENCIES, formatDoge, formatFiat, isFiat, parseDoge, parseFiat } from './money.js';
 import { renderPage } from './render.js';
-import { t, type StringKey } from './strings.js';
+import { EN, t, type StringKey } from './strings.js';
 import { clockOf, fiatGoalInDoge, goalLabel } from './view.js';
 import { buttonSnippet, frameSnippet } from './embed.js';
 
 applyStrings();
+// the words of the Simple | Advanced switch and the guided steps (/forms.js reads them from here):
+// data-t-ask / data-t-yay give Doge's question and reaction for a step (data-fx-ask / data-fx-yay)
+{
+  for (const [from, to] of [['data-t-ask', 'data-fx-ask'], ['data-t-yay', 'data-fx-yay']] as const) {
+    document.querySelectorAll<HTMLElement>(`[${from}]`).forEach((n) => {
+      const k = n.getAttribute(from);
+      if (k && k in EN) n.setAttribute(to, t(k as StringKey));
+    });
+  }
+  const node = document.querySelector('script[data-fx-strings]');
+  if (node) {
+    const keys = ['modeLabel', 'simple', 'advanced', 'next', 'back', 'skip', 'finish', 'step', 'count', 'progress', 'ok', 'more', 'moreGo', 'change', 'fixAdv', 'yays', 'ready', 'readySay'] as const;
+    node.textContent = JSON.stringify(Object.fromEntries(keys.map((k) => [k, t(`flow.${k}` as StringKey)])));
+  }
+}
 const store = new PageStore(browserStorage('dogejs.donate.probe'));
 const $ = <T extends HTMLElement = HTMLElement>(id: string): T => byId<T>(id);
 
@@ -597,6 +612,8 @@ function edit(it: SavedPage): void {
   shown = true;
   rebuild();
   drawResult();
+  // Simple mode (/forms.js) starts again at question one with these answers
+  document.dispatchEvent(new Event('fx:filled'));
   f.name.focus();
 }
 

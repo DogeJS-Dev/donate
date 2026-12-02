@@ -8,6 +8,9 @@ def T(k):
     v = EN[k]; return html.escape(v if isinstance(v, str) else v['other'], quote=False)
 def A(k): return html.escape(EN[k], quote=True)
 def tx(tag, k, attrs=''): return f'<{tag}{(" " + attrs) if attrs else ""} data-t="{k}">{T(k)}</{tag}>'
+def ASK(k): return f'data-fx-step data-fx-ask="{A('ask.' + k)}" data-t-ask="ask.{k}" data-fx-yay="{A('yay.' + k)}" data-t-yay="yay.{k}"'
+FLOWKEYS = ['modeLabel', 'simple', 'advanced', 'next', 'back', 'skip', 'finish', 'step', 'count', 'progress', 'ok', 'more', 'moreGo', 'change', 'fixAdv', 'yays', 'ready', 'readySay']
+FLOWJSON = json.dumps({k: EN['flow.' + k] for k in FLOWKEYS}, ensure_ascii=False).replace('</', '<\\/')
 GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
 cur_opts = ''.join(f'<option value="{c}">{c}</option>' for c in ['DOGE', 'USD', 'EUR', 'GBP', 'CAD', 'AUD'])
 amts = ''.join(f'<div class="fx-control"><label class="ap-sr" for="amt{i}">{html.escape(EN["adv.amountN"].replace("{n}", str(i)))}</label><input type="text" id="amt{i}" inputmode="decimal" autocomplete="off"></div>' for i in range(1, 5))
@@ -39,7 +42,8 @@ out = f'''<!doctype html>
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top"></header>
 
-<main id="top" class="ui">
+<main id="top" class="ui" data-fx-flow="donate" data-fx-go="create" data-fx-done="result" data-fx-inline="adv-modal" data-fx-doge="../../images/doge-helper.webp{V}">
+  <script type="application/json" data-fx-strings>{FLOWJSON}</script>
 
   <div class="u-wrap fx-head">
     <div>
@@ -52,23 +56,24 @@ out = f'''<!doctype html>
   <div class="u-wrap fx-app" id="make">
     <div class="fx-split dn-maker" data-fx-view="form">
     <div class="fx-main dn-mk-left">
+      <div class="fx-modebar" data-fx-modebar></div>
       <div class="fx-tabs" role="group" aria-label="{A('mk.viewLabel')}" data-t-aria="mk.viewLabel"><button type="button" class="fx-tab" data-i="form" data-fx-show="form" aria-pressed="true" data-t="mk.tabForm">{T('mk.tabForm')}</button><button type="button" class="fx-tab" data-i="eye" data-fx-show="preview" aria-pressed="false" data-t="mk.tabPreview">{T('mk.tabPreview')}</button></div>
       <section class="u-card ap-one fx-card" aria-label="{A('mk.formLabel')}" data-t-aria="mk.formLabel">
         <div class="fx-sec">
           <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">1</span><span data-t="mk.sec1">{T('mk.sec1')}</span></h2>
-          <div class="fx-field ap-field">
+          <div class="fx-field ap-field" {ASK('name')}>
             <label class="fx-lab ap-lab" for="name" data-t="mk.name">{T('mk.name')}</label>
             <div class="fx-control is-big" data-i="heart"><input type="text" id="name" class="dn-namein" maxlength="60" data-fx-count="{A('mk.left')}" autocomplete="off" placeholder="{A('mk.namePh')}" data-t-ph="mk.namePh" aria-describedby="name-state"></div>
             <p class="u-help ap-state" id="name-state" data-t="mk.nameHelp">{T('mk.nameHelp')}</p>
           </div>
-          <div class="fx-field ap-field" data-fx-optional>
+          <div class="fx-field ap-field" data-fx-optional {ASK('about')}>
             <label class="fx-lab ap-lab" for="about"><span data-t="mk.desc">{T('mk.desc')}</span> <span class="fx-opt ap-opt" data-t="mk.optional">{T('mk.optional')}</span><span class="dn-count" id="about-count" hidden>0 / 280</span></label>
             <div class="fx-control" data-i="text"><textarea id="about" class="dn-about-in" maxlength="280" data-fx-count="{A('mk.left')}" rows="3" placeholder="{A('mk.descPh')}" data-t-ph="mk.descPh"></textarea></div>
           </div>
         </div>
         <div class="fx-sec">
           <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">2</span><span data-t="mk.sec2">{T('mk.sec2')}</span></h2>
-          <div class="fx-field ap-field" data-fx-addr>
+          <div class="fx-field ap-field" data-fx-addr {ASK('addr')}>
             <label class="fx-lab ap-lab" for="addr" data-t="mk.addr">{T('mk.addr')}</label>
             <div class="fx-control" data-i="wallet">
               <input type="text" id="addr" class="fx-mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{A('mk.addrPh')}" data-t-ph="mk.addrPh" aria-describedby="addr-state">
@@ -80,15 +85,25 @@ out = f'''<!doctype html>
         </div>
         <div class="fx-sec">
           <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">3</span><span data-t="mk.sec3">{T('mk.sec3')}</span> <span class="fx-sec-opt" data-t="mk.optional">{T('mk.optional')}</span></h2>
-          <div class="fx-field ap-field" data-fx-optional>
+          <div class="fx-simple-only" data-fx-step data-fx-ask="{A('ask.goalPick')}" data-t-ask="ask.goalPick">
+            <div class="fx-cards" data-fx-choice="goal" data-fx-derive="goal" aria-label="{A('mk.goalPick')}" data-t-aria="mk.goalPick">
+              <button type="button" class="fx-pick" data-fx-pick="yes" data-i="target"><b data-t="mk.goalYes">{T('mk.goalYes')}</b><small data-t="mk.goalYesSub">{T('mk.goalYesSub')}</small></button>
+              <button type="button" class="fx-pick" data-fx-pick="no" data-fx-clear="goal" data-i="none"><b data-t="mk.goalNo">{T('mk.goalNo')}</b><small data-t="mk.goalNoSub">{T('mk.goalNoSub')}</small></button>
+            </div>
+          </div>
+          <div class="fx-field ap-field" data-fx-optional data-fx-step data-fx-required data-fx-when="goal=yes" data-fx-ask="{A('ask.goal')}" data-t-ask="ask.goal" data-fx-yay="{A('yay.goal')}" data-t-yay="yay.goal">
             <label class="ap-sr" for="goal" data-t="mk.goal">{T('mk.goal')}</label>
             <div class="fx-control" data-i="target">
               <input type="text" id="goal" inputmode="decimal" autocomplete="off" placeholder="{A('mk.goalPh')}" data-t-ph="mk.goalPh" aria-describedby="goal-state">
               <label class="ap-sr" for="goal-unit" data-t="mk.goalUnit">{T('mk.goalUnit')}</label>
-              <select id="goal-unit" class="fx-unit">{cur_opts}</select>
+              <select id="goal-unit" class="fx-unit" data-fx-chips>{cur_opts}</select>
             </div>
             <p class="u-help ap-state" id="goal-state" data-t="mk.goalHelp">{T('mk.goalHelp')}</p>
           </div>
+        </div>
+        <div class="fx-sec fx-more" data-fx-more="adv-modal">
+          <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">4</span><span data-t="mk.more">{T('mk.more')}</span> <span class="fx-sec-opt" data-t="mk.optional">{T('mk.optional')}</span></h2>
+          <div class="fx-more-in"></div>
         </div>
         <div class="fx-actions ap-bar">
           <div class="ap-left"><button type="button" class="u-btn fx-go" id="create" disabled data-t="mk.create">{T('mk.create')}</button></div>
@@ -138,7 +153,7 @@ out = f'''<!doctype html>
             <summary><span class="fx-sum-i" data-i="print" aria-hidden="true"></span><span class="fx-sum-t"><span data-t="res.print">{T('res.print')}</span>{tx('small', 'res.printSub')}</span></summary>
             <div class="fx-acc-in dn-in">
               {tx('p', 'res.printHelp', 'class="u-help"')}
-              <div class="fx-row"><label class="ap-sr" for="paper" data-t="res.paper">{T('res.paper')}</label><div class="fx-control"><select id="paper"><option value="a4" data-t="sheet.a4">{T('sheet.a4')}</option><option value="letter" data-t="sheet.letter">{T('sheet.letter')}</option><option value="card" data-t="sheet.card">{T('sheet.card')}</option></select></div><button type="button" class="u-btn alt fx-ico" data-i="print" id="print" data-t="res.printGo">{T('res.printGo')}</button></div>
+              <div class="fx-row"><label class="ap-sr" for="paper" data-t="res.paper">{T('res.paper')}</label><div class="fx-control"><select id="paper" data-fx-cards><option value="a4" data-i="page" data-sub="{A('sheet.a4Sub')}" data-t="sheet.a4">{T('sheet.a4')}</option><option value="letter" data-i="page" data-sub="{A('sheet.letterSub')}" data-t="sheet.letter">{T('sheet.letter')}</option><option value="card" data-i="card" data-sub="{A('sheet.cardSub')}" data-t="sheet.card">{T('sheet.card')}</option></select></div><button type="button" class="u-btn alt fx-ico" data-i="print" id="print" data-t="res.printGo">{T('res.printGo')}</button></div>
             </div>
           </details>
           <details id="more-overlay">
