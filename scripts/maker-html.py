@@ -132,7 +132,7 @@ out = f'''<!doctype html>
             <div class="fx-notes">
               <p class="u-help" id="keep-note"></p>
               <p class="ap-calm" data-t="res.reuse">{T('res.reuse')}</p>
-              <p class="ap-calm ap-getv"><span class="ap-verified-ck" aria-hidden="true"></span><span>Want the green Verified badge on your page? <a href="../../verified/">Add your address to the public list</a>. Free and optional.</span></p>
+              <p class="ap-calm ap-getv"><span class="ap-verified-ck" aria-hidden="true"></span><span><strong>Next step (optional): get the green Verified badge.</strong> It shows visitors the page is really yours. <a href="../../verified/">Add your address to the public list</a>. Free, about five minutes.</span></p>
               <p class="ap-calm" id="qr-short" hidden data-t="res.qrShort">{T('res.qrShort')}</p>
             </div>
           </div>
