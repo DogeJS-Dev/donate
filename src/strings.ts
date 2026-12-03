@@ -24,7 +24,7 @@ export const EN = {
   'page.off': 'Live totals are off on this device.',
   'page.turnOn': 'Turn on',
   'page.turnOff': 'Turn off live totals',
-  'page.source': 'Totals read from the free public service (BlockCypher), which sees the address it is asked about.',
+  'page.source': 'Totals read from the free public services, which see the address they are asked about.',
   'page.sourceOwn': 'Totals read from the organiser\'s own server.',
   'page.chooseAmount': 'Choose an amount',
   'page.amounts': 'Suggested amounts',

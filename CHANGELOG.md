@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 (2026-12-03)
+
+### Changed
+- The free public services are now a pool: Dogechain.com and SoChain are asked first, BlockCypher and Blockchair after. When one is at its limit or not answering, the next one answers, so the page keeps working. (backends 0.4.0)
+
 ## 0.4.0 (2026-12-02)
 
 ### Added (the donation page, /d/)
