@@ -4,6 +4,7 @@
  */
 import { clear, copyWithFlash, el, flashButton, setSvg } from '../shared/dom.js';
 import { qrSvg } from '../shared/qr.js';
+import { trustBadge } from '../shared/verified-ui.js';
 import { pictureKind, type DonatePage } from './codec.js';
 import { summarize, type Donation } from './donations.js';
 import { formatDoge, parseDoge } from './money.js';
@@ -69,7 +70,9 @@ export function renderPage(host: HTMLElement, page: DonatePage, o: PageOptions):
     pic.src = page.picture; // a checked data: picture or https:// address, set as a property
     pic.addEventListener('error', () => pic.replaceWith(el('span', { class: 'dn-pic dn-initial', 'aria-hidden': 'true' }, initialOf(page.name))), { once: true });
   }
-  const head = el('header', { class: 'dn-head' }, pic, el('div', { class: 'dn-head-t' }, el('h1', { class: 'dn-name' }, page.name), page.about ? el('p', { class: 'dn-about' }, page.about) : null));
+  const head = el('header', { class: 'dn-head' }, pic, el('div', { class: 'dn-head-t' }, el('h1', { class: 'dn-name' }, page.name), page.about ? el('p', { class: 'dn-about' }, page.about) : null,
+    // a green Verified badge when the address is on the public list, else "Why not verified?" (not in the maker's preview)
+    o.preview ? null : el('p', { class: 'dn-trust ap-trust-line' }, trustBadge(page.address, true, { act: 'donation', howUrl: '../verified/', listUrl: '../verified/list.json' }))));
 
   /* ---- goal ---- */
   const big = el('p', { class: 'dn-big' });

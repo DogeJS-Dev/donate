@@ -1,6 +1,6 @@
 {
   "name": "@dogejs/donate",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Donation pages for Dogecoin with a goal bar and a stream overlay. Static files only.",
   "keywords": [
     "dogecoin",

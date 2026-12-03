@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (2026-12-02)
+
+### Added (the donation page, /d/)
+
+- Under the name: a green **Verified** badge with the owner's website or profile when the page's address is on the
+  public verified list (https://github.com/DogeJS-Dev/verified), otherwise a "Why not verified?" link with a short
+  explanation. Not shown in the maker's preview.
+
 ## 0.3.0 (2026-12-01)
 
 ### Changed (the maker, /donate/app/)
